@@ -1,0 +1,23 @@
+﻿
+  Migration name  Batch / Status  
+  0001_01_01_000000_create_users_table  [1] Ran  
+  0001_01_01_000001_create_cache_table  [1] Ran  
+  0001_01_01_000002_create_jobs_table  [1] Ran  
+  2026_05_16_071738_create_worker_profiles_table  [1] Ran  
+  2026_05_16_154821_create_vehicles_table  [1] Ran  
+  2026_05_16_160000_create_inventory_categories_table  [1] Ran  
+  2026_05_16_160001_create_inventory_items_table  [1] Ran  
+  2026_05_16_172516_create_inventory_movements_table  [1] Ran  
+  2026_05_16_180000_create_job_categories_table  [1] Ran  
+  2026_05_16_180001_create_job_types_table  [1] Ran  
+  2026_05_16_180002_create_repair_requests_table  [1] Ran  
+  2026_05_16_180003_create_repair_jobs_table  [1] Ran  
+  2026_05_16_180004_modify_job_type_id_to_json_in_repair_jobs_table  [2] Ran  
+  2026_05_18_000001_create_personal_access_tokens_table  [2] Ran  
+  2026_05_18_173700_add_request_number_and_job_type_id_to_repair_requests_table  [2] Ran  
+  2026_05_18_184530_create_invoices_table  [2] Ran  
+  2026_05_19_090611_create_job_type_procedures_table  [2] Ran  
+  2026_05_19_130726_create_job_order_procedure_progress_table  [2] Ran  
+  2026_05_19_143000_create_inventory_requests_table  [2] Ran  
+  2026_05_19_194328_update_step_id_foreign_on_inventory_requests_table  [2] Ran  
+

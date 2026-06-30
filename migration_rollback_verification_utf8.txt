@@ -1,0 +1,7 @@
+﻿
+   INFO  Rolling back migrations.  
+
+  2026_05_18_173700_add_request_number_and_job_type_id_to_repair_requests_table  113.09ms DONE
+  2026_05_18_000001_create_personal_access_tokens_table  11.11ms DONE
+  2026_05_16_180004_modify_job_type_id_to_json_in_repair_jobs_table  101.72ms DONE
+

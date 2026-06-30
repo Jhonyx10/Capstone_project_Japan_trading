@@ -53,4 +53,9 @@ class User extends Authenticatable
     {
         return $this->hasOne(WorkerProfile::class);
     }
+
+    public function repairJobs()
+    {
+        return $this->belongsToMany(RepairJob::class, 'repair_job_user');
+    }
 }

@@ -44,6 +44,11 @@ class RepairJob extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'repair_job_user');
+    }
+
     public function repairRequest()
     {
         return $this->belongsTo(RepairRequest::class);

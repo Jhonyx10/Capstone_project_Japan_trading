@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('repair_jobs', function (Blueprint $table) {
-            // Drop the column (MySQL will automatically drop the foreign key)
+            // Drop the foreign key constraint first
+            $table->dropForeign('repair_jobs_job_type_id_foreign');
+
+            // Drop the column
             $table->dropColumn('job_type_id');
             
             // Add the column as JSON

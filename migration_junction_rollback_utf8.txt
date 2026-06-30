@@ -1,0 +1,5 @@
+﻿
+   INFO  Rolling back migrations.  
+
+  2026_06_29_163821_create_repair_job_user_table  85.09ms DONE
+

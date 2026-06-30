@@ -140,8 +140,12 @@ export default function JobFlowTimeline({ repairJob, timelineData }) {
                                             </svg>
                                         </div>
                                         <div>
-                                            <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">Assigned Worker</p>
-                                            <p className="font-semibold text-gray-900 mt-1">{repairJob.user?.name}</p>
+                                            <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">Assigned Worker(s)</p>
+                                            <p className="font-semibold text-gray-900 mt-1">
+                                                {repairJob.users && repairJob.users.length > 0
+                                                    ? repairJob.users.map(u => u.name).join(', ')
+                                                    : repairJob.user?.name || '-'}
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
@@ -154,12 +158,11 @@ export default function JobFlowTimeline({ repairJob, timelineData }) {
                                         </div>
                                         <div>
                                             <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">Status</p>
-                                            <span className={`inline-block mt-1 px-3 py-1 rounded-lg text-xs font-semibold ${
-                                                repairJob.status === 'completed' ? 'bg-emerald-100 text-emerald-700' :
-                                                repairJob.status === 'in_progress' ? 'bg-blue-100 text-blue-700' :
-                                                repairJob.status === 'assigned' ? 'bg-yellow-100 text-yellow-700' :
-                                                'bg-gray-100 text-gray-600'
-                                            }`}>
+                                            <span className={`inline-block mt-1 px-3 py-1 rounded-lg text-xs font-semibold ${repairJob.status === 'completed' ? 'bg-emerald-100 text-emerald-700' :
+                                                    repairJob.status === 'in_progress' ? 'bg-blue-100 text-blue-700' :
+                                                        repairJob.status === 'assigned' ? 'bg-yellow-100 text-yellow-700' :
+                                                            'bg-gray-100 text-gray-600'
+                                                }`}>
                                                 {repairJob.status.replace('_', ' ').toUpperCase()}
                                             </span>
                                         </div>
@@ -186,8 +189,8 @@ export default function JobFlowTimeline({ repairJob, timelineData }) {
                     {timelineData.map((jobTypeData, jobTypeIndex) => {
                         const progress = calculateProgress(jobTypeData.procedures);
                         const statusConfig = progress === 100 ? getStatusConfig('completed') :
-                                            progress > 0 ? getStatusConfig('in_progress') :
-                                            getStatusConfig('pending');
+                            progress > 0 ? getStatusConfig('in_progress') :
+                                getStatusConfig('pending');
 
                         return (
                             <div key={jobTypeData.job_type.id} className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">

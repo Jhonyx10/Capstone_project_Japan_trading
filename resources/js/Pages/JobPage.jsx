@@ -21,8 +21,8 @@ export default function JobPage({ categories }) {
     const typeForm = useForm({
         category_id: '',
         name: '',
-        labor_cost: 0,
-        est_days: 1,
+        labor_cost: '',
+        est_days: '',
         status: 'active',
     });
 
@@ -484,7 +484,7 @@ export default function JobPage({ categories }) {
                                         step="0.01"
                                         min="0"
                                         value={typeForm.data.labor_cost}
-                                        onChange={(e) => typeForm.setData('labor_cost', parseFloat(e.target.value) || 0)}
+                                        onChange={(e) => typeForm.setData('labor_cost', parseFloat(e.target.value))}
                                         className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-500/20 focus:border-slate-500 transition-all"
                                         placeholder="0.00"
                                     />
@@ -497,7 +497,7 @@ export default function JobPage({ categories }) {
                                         type="number"
                                         min="1"
                                         value={typeForm.data.est_days}
-                                        onChange={(e) => typeForm.setData('est_days', parseInt(e.target.value) || 1)}
+                                        onChange={(e) => typeForm.setData('est_days', parseInt(e.target.value))}
                                         className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-500/20 focus:border-slate-500 transition-all"
                                         placeholder="1"
                                     />

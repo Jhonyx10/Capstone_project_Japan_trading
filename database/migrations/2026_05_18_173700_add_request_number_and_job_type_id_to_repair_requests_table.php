@@ -24,8 +24,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('repair_requests', function (Blueprint $table) {
-            $table->dropColumn('payment_value');
-            $table->dropColumn('payment_status');
             $table->dropColumn('job_type_id');
             $table->dropColumn('request_number');
         });

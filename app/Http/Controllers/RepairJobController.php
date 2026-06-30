@@ -20,7 +20,7 @@ class RepairJobController extends Controller
      */
     public function index()
     {
-        $repairJobs = RepairJob::with(['vehicle', 'user'])->get();
+        $repairJobs = RepairJob::with(['vehicle', 'users', 'user'])->get();
         $vehicles = Vehicle::all();
         $jobTypes = JobType::with('category')->where('status', 'active')->get();
         $workers = User::all();
@@ -50,7 +50,8 @@ class RepairJobController extends Controller
             'vehicle_id' => 'required|exists:vehicles,id',
             'job_type_ids' => 'required|array|min:1',
             'job_type_ids.*' => 'exists:job_types,id',
-            'user_id' => 'required|exists:users,id',
+            'user_ids' => 'required|array|min:1',
+            'user_ids.*' => 'exists:users,id',
             'source_type' => 'required|string|max:255',
             'status' => 'required|string|max:255',
             'notes' => 'nullable|string',
@@ -60,12 +61,14 @@ class RepairJobController extends Controller
         $repairJob = RepairJob::create([
             'vehicle_id' => $validated['vehicle_id'],
             'job_type_id' => $validated['job_type_ids'],
-            'user_id' => $validated['user_id'],
+            'user_id' => $validated['user_ids'][0] ?? null,
             'source_type' => $validated['source_type'],
             'status' => $validated['status'],
             'notes' => $validated['notes'],
             'repair_request_id' => $validated['repair_request_id'] ?? null,
         ]);
+
+        $repairJob->users()->sync($validated['user_ids']);
 
         if (isset($validated['repair_request_id'])) {
             $repairRequest = \App\Models\RepairRequest::find($validated['repair_request_id']);
@@ -151,7 +154,7 @@ class RepairJobController extends Controller
      */
     public function showFlow($id)
     {
-        $repairJob = RepairJob::with(['vehicle', 'user', 'procedureProgress.jobTypeProcedure', 'procedureProgress.user'])
+        $repairJob = RepairJob::with(['vehicle', 'users', 'user', 'procedureProgress.jobTypeProcedure', 'procedureProgress.user'])
             ->findOrFail($id);
 
         // Get all job types for this repair job

@@ -1,0 +1,12 @@
+﻿
+   INFO  Running migrations.  
+
+  2026_05_16_180004_modify_job_type_id_to_json_in_repair_jobs_table  109.00ms DONE
+  2026_05_18_000001_create_personal_access_tokens_table  63.73ms DONE
+  2026_05_18_173700_add_request_number_and_job_type_id_to_repair_requests_table  117.33ms DONE
+  2026_05_18_184530_create_invoices_table  96.31ms DONE
+  2026_05_19_090611_create_job_type_procedures_table  118.02ms DONE
+  2026_05_19_130726_create_job_order_procedure_progress_table  234.81ms DONE
+  2026_05_19_143000_create_inventory_requests_table  389.22ms DONE
+  2026_05_19_194328_update_step_id_foreign_on_inventory_requests_table  172.04ms DONE
+
